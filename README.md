@@ -37,4 +37,3 @@ npm run start:dev
 ```bash
 npm run dev:frontend
 ```
- 
