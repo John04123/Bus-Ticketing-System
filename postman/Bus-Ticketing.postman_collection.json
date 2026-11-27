@@ -1,0 +1,862 @@
+{
+  "info": {
+    "name": "Bus Ticketing System - Poruexpress",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "List users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register passenger",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Passenger Name\",\n  \"email\": \"passenger@example.test\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(201));",
+              "if(pm.response.code===201) pm.environment.set('userId',pm.response.json()['userId']);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View user details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/{{userId}}",
+        "description": "Owner or administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update user",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{userId}}",
+        "description": "Owner or administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Passenger Name\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List buses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/buses",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create bus",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/buses",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"busNumber\": \"BUS-202\",\n  \"busType\": \"Coach\",\n  \"capacity\": 24\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(201));",
+              "if(pm.response.code===201) pm.environment.set('buseId',pm.response.json()['buseId']);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View bus details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/buses/{{buseId}}",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update bus",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/buses/{{buseId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"busNumber\": \"BUS-202\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete bus",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/buses/{{buseId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List routes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/routes",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create route",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/routes",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"Manila\",\n  \"destination\": \"Baguio\",\n  \"distanceKm\": 250\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(201));",
+              "if(pm.response.code===201) pm.environment.set('routeId',pm.response.json()['routeId']);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View route details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/routes/{{routeId}}",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update route",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/routes/{{routeId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"Manila\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete route",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/routes/{{routeId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List trips",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"busId\": {{busId}},\n  \"routeId\": {{routeId}},\n  \"departureDatetime\": \"2030-12-01T00:00:00Z\",\n  \"arrivalDatetime\": \"2030-12-01T06:00:00Z\",\n  \"fare\": 750\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(201));",
+              "if(pm.response.code===201) pm.environment.set('tripId',pm.response.json()['tripId']);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View trip details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/{{tripId}}",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update trip",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/{{tripId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"busId\": {{busId}}\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete trip",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/trips/{{tripId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/bookings",
+        "description": "Authenticated; owner scoped\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/bookings",
+        "description": "Authenticated; owner scoped\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tripId\": {{tripId}},\n  \"seatNumber\": \"A1\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(201));",
+              "if(pm.response.code===201) pm.environment.set('bookingId',pm.response.json()['bookingId']);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View booking details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/bookings/{{bookingId}}",
+        "description": "Authenticated; owner scoped\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update or cancel booking",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/bookings/{{bookingId}}",
+        "description": "Authenticated; owner scoped\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingStatus\": \"cancelled\"\n}"
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete booking",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/bookings/{{bookingId}}",
+        "description": "Administrator\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Log in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View my account",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/auth/me",
+        "description": "Authenticated\nPaste your JWT manually into Authorization > Bearer Token > Token. Leaving it empty returns 401. Administrator operations require an administrator token.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View available seats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/{{tripId}}/seats",
+        "description": "Public",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful status', () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
